@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi 2027 · Creadoras con propósito</title>
+<meta name="description" content="Escribí tu 2027 y llevate tu tarjeta.">
+<meta property="og:title" content="Mi 2027 ✨">
+<meta property="og:description" content="Escribí tu logro, lo que dejás en 2026, tu sueño y tu palabra para 2027, y llevate tu tarjeta.">
+<meta property="og:image" content="https://luciaumpz.github.io/despedida/og.jpg">
+<meta property="og:url" content="https://luciaumpz.github.io/despedida/mi-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#2A1E3D;--noche:#3D2B5E;--lila-dark:#5E4391;--lila:#7B5EA7;--lila-suave:#B9A3DA;--lila-claro:#EFE7F7;--salvia:#7E9A8A;--crema:#FBF8F3;--line:rgba(94,67,145,.18);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Jost',sans-serif;font-weight:300;color:var(--tinta);background:var(--crema);line-height:1.6;}
+  .top{background:url('../papel.jpg') center/cover;position:relative;padding:56px 20px 70px;text-align:center;}
+  .top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,248,243,.72),rgba(251,248,243,.95));}
+  .top > *{position:relative;}
+  .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--salvia);font-weight:500;}
+  h1{font-family:'Parisienne',cursive;font-weight:400;font-size:64px;color:var(--lila-dark);line-height:1.05;margin:8px 0 4px;}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;}
+  .wrap{max-width:560px;margin:-40px auto 60px;padding:0 18px;position:relative;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 22px;box-shadow:0 24px 60px -36px rgba(42,30,61,.45);}
+  label{display:block;margin-bottom:20px;font-weight:500;color:var(--lila-dark);font-size:15px;}
+  label small{display:block;font-weight:300;color:var(--salvia);font-size:13px;}
+  input,textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;font-weight:300;font-size:16px;color:var(--tinta);border:1px solid var(--line);border-radius:6px;background:var(--crema);}
+  textarea{min-height:76px;resize:vertical;}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 22px;border-radius:999px;border:1px solid var(--lila-dark);font:inherit;font-weight:500;font-size:16px;cursor:pointer;text-decoration:none;}
+  .btn-primary{background:var(--lila-dark);color:#fff;}
+  .btn-ghost{background:#fff;color:var(--lila-dark);margin-top:10px;}
+  .error{color:#A0384F;font-size:14px;min-height:1.2em;margin-bottom:8px;text-align:center;}
+  #resultado{display:none;text-align:center;}
+  #resultado.on{display:block;}
+  #resultado img{width:100%;border-radius:6px;box-shadow:0 20px 50px -24px rgba(42,30,61,.5);margin:6px 0 18px;}
+  #resultado h2{font-family:'Parisienne',cursive;font-weight:400;font-size:42px;color:var(--lila-dark);}
+  #resultado p{margin-bottom:12px;}
+  .tip{font-size:13px;color:var(--salvia);margin-top:14px;}
+  footer{text-align:center;font-size:13px;color:var(--salvia);padding:0 20px 40px;}
+  @media print{
+    body{background:#fff;}
+    .top,.card,footer,#resultado h2,#resultado p,#resultado .btn,.tip{display:none !important;}
+    .wrap{margin:0;max-width:none;padding:0;}
+    #resultado img{box-shadow:none;border-radius:0;width:100%;max-height:100vh;object-fit:contain;margin:0;}
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Creadoras con propósito · Despedida de año</p>
+    <h1>Mi 2027</h1>
+    <p class="sub">Escribilo para vos. Lo que se escribe, se empieza a crear.</p>
+  </header>
+
+  <main class="wrap">
+    <form class="card" id="form">
+      <label>Tu nombre
+        <input id="nombre" maxlength="30" autocomplete="given-name" placeholder="Tu nombre">
+      </label>
+      <label>Un logro de 2026 del que me siento orgullosa
+        <textarea id="logro" maxlength="160"></textarea>
+      </label>
+      <label>Lo que dejo en 2026
+        <textarea id="dejo" maxlength="120"></textarea>
+      </label>
+      <label>Un sueño que voy a hacer realidad en 2027
+        <textarea id="sueno" maxlength="160"></textarea>
+      </label>
+      <label>Mi palabra para 2027
+        <small>Una sola palabra que te acompañe todo el año</small>
+        <input id="palabra" maxlength="22">
+      </label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Crear mi tarjeta ✨</button>
+    </form>
+
+    <section id="resultado" class="card" aria-live="polite">
+      <h2>Tu 2027</h2>
+      <p>Guardala donde la veas seguido: de fondo de pantalla, en el espejo o en tu agenda.</p>
+      <img id="img" alt="Tu tarjeta Mi 2027">
+      <button class="btn btn-primary" id="guardar" type="button">Guardar mi tarjeta</button>
+      <button class="btn btn-ghost" id="imprimir" type="button">Imprimirla</button>
+      <button class="btn btn-ghost" id="editar" type="button">Volver a editar</button>
+      <p class="tip">Lo que escribiste queda solo en tu celular: no se guarda en ningún otro lado.</p>
+    </section>
+  </main>
+
+  <footer>Con amor, Lu 🌸 · Creadoras con propósito</footer>
+
+<script>
+  var campos = ['nombre','logro','dejo','sueno','palabra'];
+  var KEY = 'mi2027';
+  // Recupera lo que ya escribió
+  try { var g = JSON.parse(localStorage.getItem(KEY) || '{}'); campos.forEach(function(c){ if (g[c]) document.getElementById(c).value = g[c]; }); } catch(e){}
+  campos.forEach(function(c){
+    document.getElementById(c).addEventListener('input', function(){
+      var d = {}; campos.forEach(function(k){ d[k] = document.getElementById(k).value; });
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
+    });
+  });
+
+  var papel = new Image(); papel.src = '../papel.jpg';
+  var W = 1080, H = 1350;
+  var blobActual = null;
+
+  function lineas(ctx, texto, maxW){
+    var palabras = texto.replace(/\s+/g,' ').trim().split(' '), out = [], l = '';
+    palabras.forEach(function(p){
+      var prueba = l ? l + ' ' + p : p;
+      if (ctx.measureText(prueba).width > maxW && l){ out.push(l); l = p; } else l = prueba;
+    });
+    if (l) out.push(l);
+    return out;
+  }
+
+  function dibujar(d){
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#FBF8F3'; ctx.fillRect(0,0,W,H);
+    // Franja floral arriba
+    var fh = 300;
+    if (papel.complete && papel.naturalWidth){
+      var r = Math.max(W / papel.naturalWidth, fh / papel.naturalHeight);
+      var sw = W / r, sh = fh / r;
+      ctx.drawImage(papel, (papel.naturalWidth - sw)/2, (papel.naturalHeight - sh)/2, sw, sh, 0, 0, W, fh);
+    }
+    var gr = ctx.createLinearGradient(0, 0, 0, fh);
+    gr.addColorStop(0, 'rgba(251,248,243,0.35)'); gr.addColorStop(1, 'rgba(251,248,243,1)');
+    ctx.fillStyle = gr; ctx.fillRect(0,0,W,fh);
+    // Marco
+    ctx.strokeStyle = 'rgba(184,146,90,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(36,36,W-72,H-72);
+
+    ctx.textAlign = 'center'; ctx.fillStyle = '#7E9A8A';
+    ctx.font = '500 22px Jost'; 
+    var eb = 'CREADORAS CON PROPÓSITO · DESPEDIDA DE AÑO';
+    ctx.save(); ctx.letterSpacing = '6px'; ctx.fillText(eb, W/2, 150); ctx.restore();
+    ctx.fillStyle = '#5E4391'; ctx.font = '120px Parisienne'; ctx.fillText('Mi 2027', W/2, 285);
+    if (d.nombre){ ctx.fillStyle = '#2A1E3D'; ctx.font = 'italic 40px "Cormorant Garamond"'; ctx.fillText(d.nombre, W/2, 345); }
+
+    var y = 430, x = 120, maxW = W - 240;
+    function bloque(titulo, texto, tam){
+      if (!texto) return;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7B5EA7'; ctx.font = '500 25px Jost';
+      ctx.save(); ctx.letterSpacing = '3px'; ctx.fillText(titulo.toUpperCase(), x, y); ctx.restore();
+      y += 48;
+      ctx.fillStyle = '#2A1E3D'; ctx.font = (tam || 38) + 'px "Cormorant Garamond"';
+      lineas(ctx, texto, maxW).slice(0,4).forEach(function(l){ ctx.fillText(l, x, y); y += (tam || 38) * 1.25; });
+      y += 34;
+    }
+    bloque('Un logro de 2026 del que me siento orgullosa', d.logro);
+    bloque('Lo que dejo en 2026', d.dejo);
+    bloque('Un sueño que voy a hacer realidad', d.sueno);
+
+    // Palabra destacada
+    if (d.palabra){
+      var py = Math.max(y + 30, H - 260);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7B5EA7'; ctx.font = '500 24px Jost';
+      ctx.save(); ctx.letterSpacing = '5px'; ctx.fillText('MI PALABRA PARA 2027', W/2, py); ctx.restore();
+      ctx.fillStyle = '#5E4391'; ctx.font = '600 76px "Cormorant Garamond"';
+      ctx.fillText(d.palabra, W/2, py + 82);
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = '#7E9A8A'; ctx.font = '22px Jost';
+    ctx.fillText('22 · 12 · 2026', W/2, H - 80);
+    return c;
+  }
+
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = {}; campos.forEach(function(k){ d[k] = document.getElementById(k).value.trim(); });
+    var err = document.getElementById('error');
+    if (!d.logro && !d.dejo && !d.sueno && !d.palabra){ err.textContent = 'Escribí al menos una de las respuestas'; return; }
+    err.textContent = '';
+    var listo = document.fonts ? Promise.all([
+      document.fonts.load('120px Parisienne'), document.fonts.load('38px "Cormorant Garamond"'),
+      document.fonts.load('italic 40px "Cormorant Garamond"'), document.fonts.load('600 76px "Cormorant Garamond"'),
+      document.fonts.load('500 25px Jost'), document.fonts.load('22px Jost')
+    ]) : Promise.resolve();
+    var imgListo = papel.complete ? Promise.resolve() : new Promise(function(ok){ papel.onload = ok; papel.onerror = ok; });
+    Promise.all([listo, imgListo]).then(function(){
+      var c = dibujar(d);
+      document.getElementById('img').src = c.toDataURL('image/jpeg', 0.92);
+      c.toBlob(function(b){ blobActual = b; }, 'image/jpeg', 0.92);
+      document.getElementById('form').style.display = 'none';
+      var res = document.getElementById('resultado'); res.classList.add('on');
+      res.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  document.getElementById('guardar').addEventListener('click', function(){
+    var nombreArchivo = 'mi-2027.jpg';
+    if (blobActual && navigator.canShare){
+      var f = new File([blobActual], nombreArchivo, {type:'image/jpeg'});
+      if (navigator.canShare({files:[f]})){ navigator.share({files:[f], title:'Mi 2027'}).catch(function(){}); return; }
+    }
+    var a = document.createElement('a'); a.href = document.getElementById('img').src; a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
+  document.getElementById('editar').addEventListener('click', function(){
+    document.getElementById('resultado').classList.remove('on');
+    document.getElementById('form').style.display = '';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
